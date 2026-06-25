@@ -39,10 +39,10 @@ def grep_expected_symbols() -> list[str]:
     grep_output = subprocess.check_output(
         ["git", "grep", r"^\s*SECP256K1_API", "--", "include"],
         universal_newlines=True,
-        encoding="utf-8"
+        encoding="utf-8",
     )
     lines = grep_output.split("\n")
-    pattern = re.compile(r'\bsecp256k1_\w+')
+    pattern = re.compile(r"\bsecp256k1_\w+")
     exported: list[str] = [pattern.findall(line)[-1] for line in lines if line.strip()]
     return exported
 
@@ -53,6 +53,7 @@ def check_symbols(library, expected_exports) -> None:
     unexpected_exports = set(actual_exports) - set(expected_exports)
     if unexpected_exports != set():
         raise UnexpectedExport(f"Unexpected exported symbols: {unexpected_exports}")
+
 
 def main():
     if len(sys.argv) != 2:
